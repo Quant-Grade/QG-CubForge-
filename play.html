@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>CubForge · Lantern Run</title><style>
+body{margin:0;background:#091e21;color:#f5f3d7;font:17px/1.5 system-ui,sans-serif}main{width:min(1100px,94%);margin:4vh auto}h1{font:700 clamp(32px,5vw,54px) Georgia,serif;margin:5px 0 24px}small{color:#86e2bb;font:600 14px monospace;letter-spacing:.12em}
+.layout{display:grid;grid-template-columns:1.8fr 1fr;gap:24px}aside{border-radius:18px;padding:20px;background:#123438}svg{display:block;width:100%;height:auto;border-radius:18px}
+button{background:#1d4d4e;color:#f4f6e5;border:1px solid #45857b;padding:12px 16px;font:600 16px system-ui;cursor:pointer;border-radius:10px}button:disabled{opacity:.5}
+button:focus-visible,button:hover{outline:2px solid #ffcf82}#status{min-height:3.5em;color:#ffce80}#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}#pad button{font-size:22px}
+#ArrowUp{grid-column:2}#ArrowLeft{grid-column:1}#replay{background:#ffcf82;color:#15312e}label{display:block;margin:20px 0}p{margin:10px 0}
+@media(max-width:820px){main{margin:14px auto}.layout{grid-template-columns:1fr;gap:8px}aside{padding:12px}h1{margin-bottom:8px}#status{min-height:2em}#pad{margin:5px 0}#pad button{padding:6px}label{margin:8px 0}}
+</style></head><body><main><small>QUANT-GRADE   /   CUBFORGE</small><h1>Lantern Run at Briarfall</h1>
+<div class="layout"><div id="board"></div><aside><small id="bag"></small>
+<p><b id="moves">0</b> moves &nbsp; · &nbsp; <b id="replays">0</b> retries</p>
+<p id="status" role="status"></p>
+<div id="pad"><button id="ArrowUp" aria-label="Up">↑</button><button id="ArrowLeft" aria-label="Left">←</button><button id="ArrowDown" aria-label="Down">↓</button><button id="ArrowRight" aria-label="Right">→</button></div>
+<label><input id="lose" type="checkbox"> Lose the next reply</label>
+<button id="replay">Retry action</button> <button id="reset">Restart</button>
+<p>Use the arrow keys or tap the controls. Retry repeats the receipt for your last action. Watch the move count stay put.</p>
+</aside></div></main><script>
+const map=[
+"###########",
+"#...#...#G#",
+"#.#.#.#.#.#",
+"#.#...#...#",
+"#.###.###.#",
+"#...#..L#.#",
+"#.#.###.#.#",
+"#S#.......#",
+"###########"];
+const origin=()=>({x:1,y:7,light:false,won:false,turns:0,requests:new Map()});
+let state=origin(),last=null,seq=0,retries=0;
+function apply(id,dx,dy){
+  if(state.requests.has(id)){
+    const saved=state.requests.get(id);
+    return saved.dx===dx&&saved.dy===dy?"Replayed • "+saved.note:"Request conflict";
+  }
+  if(state.won)return "Gate already open";
+  const x=state.x+dx,y=state.y+dy,tile=map[y][x];
+  let note="Path blocked";
+  if(tile==="G"&&!state.light)note="Locked. Find the amber lantern first.";
+  else if(tile!=="#"){
+    state.x=x;state.y=y;state.turns++;
+    note="Moved to "+x+", "+y;
+    if(tile==="L"&&!state.light){state.light=true;note="Lantern collected. Head northeast.";}
+    if(tile==="G"){state.won=true;note="Gate open. Briarfall is safe.";}
+  }
+  state.requests.set(id,{dx,dy,note});
+  return note;
+}
+function board(){
+  const tile=64;
+  let a=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 576" width="704" height="576"><title>CubForge • Briarfall lantern maze</title>',
+    '<defs><radialGradient id="glow"><stop stop-color="#ffd069" stop-opacity=".65"/><stop offset="1" stop-color="#ffb243" stop-opacity="0"/></radialGradient></defs><rect width="704" height="576" fill="#0f252a"/>'];
+  for(let y=0;y<map.length;y++)for(let x=0;x<map[y].length;x++){
+    const t=map[y][x],n=(x*17+y*11)%5;
+    a.push('<g transform="translate('+x*tile+' '+y*tile+')">');
+    if(t==="#"){
+      let green=["#21605a","#226559","#34735e","#377961","#21554d"][n];
+      a.push('<rect width="64" height="64" fill="#103338"/><path d="M26 41h12v19H26z" fill="#9c7352"/><path d="M32 4L13 30h8L5 51h54L43 30h8Z" fill="'+green+'"/><path d="M32 4L13 30h8L5 51h27Z" fill="#5dd29c" opacity=".26"/><path d="M32 4L21 19l11-6 9 3z" fill="#9cc995"/>');
+    }else{
+      a.push('<rect width="64" height="64" fill="'+(n%2?"#305052":"#345656")+'"/><path d="M9 18h8M41 45h6" stroke="#527471" stroke-width="4"/>');
+      if(t==="G")a.push('<path d="M7 60V28Q31 -10 57 28V60Z" fill="#112338" stroke="#91beb8" stroke-width="7"/><path d="M24 55V34L32 27L40 34V55" fill="#7ddfff"/><path d="M32 6L38 13L32 20L26 13Z" fill="#fff3ab"/>');
+      if(t==="S")a.push('<circle cx="32" cy="32" r="23" stroke="#abead0" stroke-width="2" fill="none"/>');
+      if(t==="L"&&!state.light)a.push('<circle cx="32" cy="32" r="56" fill="url(#glow)"/><path d="M24 20V10H40V20M17 20H47M17 50H47" stroke="#ffd077" fill="none" stroke-width="5"/><rect x="21" y="24" width="22" height="22" rx="4" fill="#fff3a2"/>');
+    }
+    a.push('</g>');
+  }
+  a.push('<g transform="translate('+state.x*64+' '+state.y*64+')">');
+  if(state.light)a.push('<circle cx="32" cy="32" r="72" fill="url(#glow)"/>');
+  a.push('<ellipse cx="32" cy="55" rx="24" ry="6" fill="#112f33"/><rect x="17" y="32" width="30" height="24" rx="9" fill="#b9714b"/><g fill="#e4995e" stroke="#583b35" stroke-width="3"><circle cx="16" cy="17" r="9"/><circle cx="48" cy="17" r="9"/><rect x="10" y="13" width="44" height="32" rx="14"/></g><rect x="16" y="44" width="32" height="7" rx="3" fill="#69f1d4"/><ellipse cx="32" cy="35" rx="11" ry="8" fill="#ffe4b9"/><path d="M19 26h5M40 26h5M29 33h6" stroke="#241c2d" stroke-width="5"/></g></svg>');
+  return a.join("");
+}
+const read=id=>document.getElementById(id);
+function draw(message){
+  read("board").innerHTML=board();
+  read("moves").textContent=state.turns;
+  read("replays").textContent=retries;
+  read("status").textContent=message;
+  read("bag").textContent=state.won?"Gate open":state.light?"Lantern held":"Lantern missing";
+  read("replay").disabled=!last;
+}
+function move(dx,dy){
+  if(state.won)return;
+  last=[++seq,dx,dy];
+  const message=apply(...last);
+  if(read("lose").checked){read("lose").checked=false;draw("Reply lost. Retry the same action.");}
+  else draw(message);
+}
+read("replay").onclick=()=>{if(last){retries++;draw(apply(...last));}};
+read("reset").onclick=()=>{state=origin();last=null;seq=0;retries=0;read("lose").checked=false;draw("A new journey begins.");};
+const keys={ArrowUp:[0,-1],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowRight:[1,0]};
+for(const [k,d] of Object.entries(keys))read(k).onclick=()=>move(...d);
+window.addEventListener("keydown",e=>{if(keys[e.key]){e.preventDefault();move(...keys[e.key]);}});
+draw("Follow the path to the lantern, then seek the blue gate.");
+</script></body></html>
