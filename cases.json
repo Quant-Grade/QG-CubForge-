@@ -1,0 +1,120 @@
+[
+  {
+    "title": "One lantern",
+    "expected": "Gate locked",
+    "input": {
+      "actions": [
+        [
+          "Cub",
+          "1",
+          "take"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Retry opens once",
+    "expected": "Gate open",
+    "input": {
+      "actions": [
+        [
+          "Cub",
+          "1",
+          "take"
+        ],
+        [
+          "Cub",
+          "1",
+          "take"
+        ],
+        [
+          "Cub",
+          "2",
+          "unlock"
+        ],
+        [
+          "Cub",
+          "2",
+          "unlock"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Changed request",
+    "expected": "Request conflict",
+    "input": {
+      "actions": [
+        [
+          "Cub",
+          "1",
+          "take"
+        ],
+        [
+          "Cub",
+          "1",
+          "unlock"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Second player",
+    "expected": "Gate locked",
+    "input": {
+      "actions": [
+        [
+          "Cub",
+          "1",
+          "take"
+        ],
+        [
+          "Scout",
+          "1",
+          "take"
+        ],
+        [
+          "Scout",
+          "2",
+          "unlock"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Scout first",
+    "expected": "Gate open",
+    "input": {
+      "actions": [
+        [
+          "Scout",
+          "1",
+          "take"
+        ],
+        [
+          "Cub",
+          "1",
+          "take"
+        ],
+        [
+          "Scout",
+          "2",
+          "unlock"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "No lantern",
+    "expected": "Gate locked",
+    "input": {
+      "actions": [
+        [
+          "Cub",
+          "2",
+          "unlock"
+        ]
+      ]
+    }
+  }
+]
