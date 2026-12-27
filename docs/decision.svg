@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 467" width="760" height="467" role="img"><title>CUBFORGE    /    Lantern Run retry</title><rect width="760" height="467" rx="14" fill="#091725"/>
+<path d="M475 48 Q570 58 630 4 T765 8" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 53 Q570 63 630 9 T765 13" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 58 Q570 68 630 14 T765 18" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 63 Q570 73 630 19 T765 23" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 68 Q570 78 630 24 T765 28" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 73 Q570 83 630 29 T765 33" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 78 Q570 88 630 34 T765 38" fill="none" stroke="#183444" stroke-width="1.4"/>
+<text x="25" y="39" fill="#ffe6bf" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700">CUBFORGE    /    Lantern Run retry</text>
+<line x1="25" y1="60" x2="735" y2="60" stroke="#39546a" stroke-width="2"/>
+<text x="90" y="107" fill="#f0f6fa" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">Player</text>
+<line x1="90" y1="121" x2="90" y2="447" stroke="#51748a" stroke-width="2" stroke-dasharray="7 6" />
+<text x="375" y="107" fill="#f0f6fa" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">World</text>
+<line x1="375" y1="121" x2="375" y2="447" stroke="#51748a" stroke-width="2" stroke-dasharray="7 6" />
+<text x="667" y="107" fill="#f0f6fa" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">Receipt</text>
+<line x1="667" y1="121" x2="667" y2="447" stroke="#51748a" stroke-width="2" stroke-dasharray="7 6" />
+<text x="232" y="157" fill="#68e0c8" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="600">Move once</text>
+<line x1="90" y1="169" x2="375" y2="169" stroke="#68e0c8" stroke-width="2"/>
+<path d="M365 163l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<text x="521" y="157" fill="#68e0c8" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="600">Save result</text>
+<line x1="375" y1="169" x2="667" y2="169" stroke="#68e0c8" stroke-width="2"/>
+<path d="M657 163l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<text x="248" y="212" fill="#ffac61" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="600">Reply lost</text>
+<line x1="375" y1="224" x2="122" y2="224" stroke="#ffac61" stroke-width="2"/>
+<path d="M132 218l-10 6 10 6" fill="none" stroke="#ffac61" stroke-width="2"/>
+<text x="232" y="267" fill="#68e0c8" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="600">Retry same ID</text>
+<line x1="90" y1="279" x2="375" y2="279" stroke="#68e0c8" stroke-width="2"/>
+<path d="M365 273l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<text x="521" y="322" fill="#68e0c8" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="600">Look up ID</text>
+<line x1="375" y1="334" x2="667" y2="334" stroke="#68e0c8" stroke-width="2"/>
+<path d="M657 328l10 6 -10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<text x="521" y="377" fill="#68e0c8" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="600">Saved message</text>
+<line x1="667" y1="389" x2="375" y2="389" stroke="#68e0c8" stroke-width="2"/>
+<path d="M385 383l-10 6 10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<text x="232" y="432" fill="#68e0c8" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="600">Replay message</text>
+<line x1="375" y1="444" x2="90" y2="444" stroke="#68e0c8" stroke-width="2"/>
+<path d="M100 438l-10 6 10 6" fill="none" stroke="#68e0c8" stroke-width="2"/>
+<text x="100" y="233" fill="#ffac61" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="600">×</text>
+<text x="552" y="438" fill="#ffe6bf" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="600">Move count unchanged</text>
+</svg>
