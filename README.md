@@ -4,17 +4,27 @@
 
 CubForge is a persistent role-playing world for humans and software players. I wanted a person at a browser and an agent choosing a structured action to share one world, even when one of them loses the reply to a move.
 
-[**Play Lantern Run offline**](https://raw.githubusercontent.com/Quant-Grade/QG-CubForge-/main/play.html) · [Two-player replay](https://raw.githubusercontent.com/Quant-Grade/QG-CubForge-/main/demo.html) · [Project ZIP](https://github.com/Quant-Grade/QG-CubForge-/archive/refs/heads/main.zip) · [Engineering notes](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/cubforge.md)
+[**Download Lantern Run**](https://raw.githubusercontent.com/Quant-Grade/QG-CubForge-/main/play.html) · [Two-player replay](https://raw.githubusercontent.com/Quant-Grade/QG-CubForge-/main/demo.html) · [Project ZIP](https://github.com/Quant-Grade/QG-CubForge-/archive/refs/heads/main.zip) · [Engineering notes](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/cubforge.md)
 
-## Did the gate open twice?
+## When a move succeeds and the reply disappears
 
-The Python world owns the outcome. A client can ask for a move and lose the response after the world has saved it. Recovery has to distinguish that old request from a second player trying to take the same item.
+In the original game, the Python server decides which moves change the shared world. The browser puzzle below models one part of that problem in memory. Retry a move with the same ID and the game returns its saved message without moving the cub again.
 
-![A player retries a lost reply. The world finds the saved result and returns it without another pickup.](docs/decision.svg)
+![Lantern Run saves the move. After a lost reply, the world looks up the same request and returns its message without another move.](docs/decision.svg)
 
-**Two game editions · single-player puzzle and action replay.** The multiplayer server and agent runtime stay private. The two downloads let you play the puzzle and inspect competing actions separately.
+The original editions are **Living World** and **Target Lock**. Their multiplayer server and agent runtime stay private. You can try two separate exercises here, a single-player puzzle and a replay of competing requests.
 
-## Two editions, two kinds of interaction
+## Lantern Run at Briarfall
+
+[**Download the playable puzzle**](https://raw.githubusercontent.com/Quant-Grade/QG-CubForge-/main/play.html) · [View the game source](play.html)
+
+Save `play.html` and open it locally. Guide the cub to the lantern, then backtrack to reach the blue gate. Use the arrow keys or the on-screen controls. Check **Lose the next reply** before a move and use **Retry action**. The move count stays put because the world remembers the request.
+
+![The cub starts in the southwest corner of a forest maze. An amber lantern and blue gate mark the two objectives.](art/briarfall.svg)
+
+This single-player puzzle runs entirely in one tab. Refreshing starts a new game. The separate replay below lets you compare two players competing for one lantern.
+
+## Inside the two original editions
 
 Living World connects Briarfall and Emberdeep through region interactions. A click on stairs is interpreted as travel. The world applies the region change, updates state and gives the next view a location to draw. The chronicle gives a player a way to revisit events that are no longer visible on screen.
 
@@ -29,32 +39,26 @@ Target Lock explores tactical encounters, party progression and village quests. 
 
 </details>
 
-## A companion changes the design
+<details>
+<summary>Companions and the tie between two trees</summary>
+
+### A companion changes the design
 
 A separate escort study asks the player to bring a companion to a gate. Position, pursuit, healing and terminal outcomes matter together. A movement test that checks only the player’s final coordinates can pass even when the companion never arrived. That study was a separate candidate. The public replay isolates the action and its receipt.
 
-## What if two trees are equally close?
+### What if two trees are equally close?
 
 Suppose a player asks to gather wood without naming a tree. The adventure engine narrows the search to nearby resources for that skill. It prioritizes available charges, then orders candidates by level, distance and identifier. That last tie-break matters when two identical trees are within reach. The same world and the same action should pick the same tree. For two otherwise equal candidates named A and B, the ordering selects A.
 
-
-## Lantern Run at Briarfall
-
-[**Download the playable puzzle**](https://raw.githubusercontent.com/Quant-Grade/QG-CubForge-/main/play.html) · [View the game source](play.html)
-
-Save `play.html` and open it locally. Guide the cub to the lantern, then backtrack to reach the blue gate. Use the arrow keys or the on-screen controls. Check **Lose the next reply** before a move and use **Retry action**. The move count stays put because the world remembers the request.
-
-![The cub starts in the southwest corner of a forest maze. An amber lantern and blue gate mark the two objectives.](art/briarfall.svg)
-
-This single-player puzzle runs entirely in one tab. Refreshing starts a new game. The separate replay below lets you compare two players competing for one lantern.
+</details>
 
 ## Replay the pickup
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 6 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![One lantern — Gate locked](art/first.svg)
 
-Start with a single pickup, then replay the same request. Compare the number of requests with the number of world changes. A different action with the same identifier must never inherit the first response.
+Run **Retry opens once**. Two pickup requests and two unlock requests produce exactly two world changes. The [Python exercise](demo.py) stores the action under a player and request ID, skips identical repeats and flags a different action under the same key. Lantern Run also saves the reply itself.
 
 ![Retry opens once — Gate open](art/compare.svg)
 
@@ -69,7 +73,7 @@ Start with a single pickup, then replay the same request. Compare the number of 
 
 The browser game and Python exercise are small local demonstrations. The game keeps one session in memory. The Python model replays supplied actions without a network or model backend.
 
-**Look closer.** Lose the reply on a move in Lantern Run. Retry it and watch the counter. Then switch to the two-player replay and compare a retry by the original actor with a competing pickup.
+Lose the reply on a move in Lantern Run. Retry it and watch the counter. Then switch to the two-player replay and compare a retry by the original actor with a competing pickup.
 
 ### Run locally
 
